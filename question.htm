@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Do You Love Me?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #ffe6e6;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 { color: #e74c3c; }
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    button {
+      padding: 20px;
+      font-size: 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+    }
+    #yesBtn {
+      background-color: #27ae60;
+      color: white;
+      transition: transform 0.3s ease;
+    }
+    #noBtn {
+      background-color: #c0392b;
+      color: white;
+      position: relative;
+    }
+    .bear {
+      font-size: 80px;
+      transition: transform 0.5s ease;
+    }
+    .depressed {
+      transform: scale(0.8);
+      filter: grayscale(100%);
+    }
+    .cheering {
+      transform: scale(1.2) rotate(10deg);
+    }
+  </style>
+</head>
+<body>
+  <h1>Do you love me?</h1>
+  <div class="bear" id="bear">??</div>
+  <div class="button-container">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <script>
+    let yesBtn = document.getElementById("yesBtn");
+    let noBtn = document.getElementById("noBtn");
+    let bear = document.getElementById("bear");
+    let scale = 1;
+    let noClickCount = 0;
+
+    noBtn.addEventListener("click", function() {
+      noClickCount++;
+      bear.className = "bear depressed"; // bear looks sad
+
+      if (noClickCount <= 6) {
+        // Move No button to random location
+        let randTop = Math.floor(Math.random() * 80) + "%";
+        let randLeft = Math.floor(Math.random() * 80) + "%";
+        noBtn.style.position = "absolute";
+        noBtn.style.top = randTop;
+        noBtn.style.left = randLeft;
+      } else if (noClickCount === 7) {
+        // Reset No button back next to Yes
+        noBtn.style.position = "relative";
+        noBtn.style.top = "auto";
+        noBtn.style.left = "auto";
+        noBtn.style.transform = "translate(0,0)";
+        document.querySelector(".button-container").appendChild(noBtn);
+      } else {
+        // From 8th click onward, grow Yes button
+        scale *= 2;
+        yesBtn.style.transform = "scale(" + scale + ")";
+        if (scale > 8) {
+          yesBtn.style.position = "fixed";
+          yesBtn.style.top = "0";
+          yesBtn.style.left = "0";
+          yesBtn.style.width = "100%";
+          yesBtn.style.height = "100%";
+          yesBtn.style.fontSize = "50px";
+          yesBtn.innerText = "YES ??";
+          noBtn.style.display = "none";
+        }
+      }
+    });
+
+    yesBtn.addEventListener("click", function() {
+      bear.className = "bear cheering"; // bear cheers
+      alert("Yay! I love you too ??");
+    });
+  </script>
+</body>
+</html>
